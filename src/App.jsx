@@ -1,24 +1,24 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Logo, Candle, FruitSoap, Bag } from './components/Art'
+import { Logo, Bag } from './components/Art'
 
 const HERO_VIDEO = '/assets/hero.mp4' // drop a clip here; hero falls back to the animated scene if absent
 
 const candles = [
-  { shape: 'pillar', name: 'Amethyst Pillar', note: 'Black orchid · amber · oud', price: '$68', c1: '#a86bff', c2: '#461f8a' },
-  { shape: 'sphere', name: 'Golden Orb', note: 'Vanilla bean · honey · saffron', price: '$84', c1: '#ffd36a', c2: '#c27a08' },
-  { shape: 'jar', name: 'Noir Signature Jar', note: 'Fig leaf · cedar · smoked musk', price: '$72', c1: '#3a2a5a', c2: '#150c28' },
-  { shape: 'tiered', name: 'Rose Cascade', note: 'Damask rose · peony · white tea', price: '$96', c1: '#ff8fb8', c2: '#c2245f' },
-  { shape: 'taper', name: 'Twilight Twist', note: 'Sandalwood · violet · tonka', price: '$54', c1: '#c9a7ff', c2: '#6a3bd1' },
-  { shape: 'heart', name: 'Amour Heart', note: 'Strawberry champagne · jasmine', price: '$62', c1: '#ff6b81', c2: '#a8143a' },
+  { img: 'c-jar', name: 'Noir Signature Jar', note: 'Fig leaf · cedar · smoked musk', price: '$72' },
+  { img: 'c-sphere', name: 'Golden Orb', note: 'Vanilla bean · honey · saffron', price: '$84' },
+  { img: 'c-tiered', name: 'Rose Cascade', note: 'Damask rose · peony · white tea', price: '$96' },
+  { img: 'c-heart', name: 'Amour Heart', note: 'Strawberry champagne · jasmine', price: '$62' },
+  { img: 'c-pillar', name: 'Midnight Taper', note: 'Sandalwood · violet · tonka', price: '$54' },
+  { img: 'candles', name: 'The Velvet Collection', note: 'Twist · orb · heart · cake — set of 4', price: '$210' },
 ]
 
 const soaps = [
-  { fruit: 'grape', name: 'Wild Grape', note: 'Concord grape · shea butter', bg: '#3b1f78' },
-  { fruit: 'strawberry', name: 'Strawberry Kiss', note: 'Crushed berries · rose clay', bg: '#7a1230' },
-  { fruit: 'orange', name: 'Golden Orange', note: 'Blood orange · turmeric glow', bg: '#8a4a05' },
-  { fruit: 'lemon', name: 'Lemon Sorbet', note: 'Lemon zest · coconut milk', bg: '#6b5c06' },
-  { fruit: 'watermelon', name: 'Melon Splash', note: 'Watermelon · cucumber · mint', bg: '#1f5a2b' },
-  { fruit: 'apple', name: 'Candy Apple', note: 'Green apple · vanilla caramel', bg: '#6d1020' },
+  { img: 's-grape', name: 'Wild Grape', note: 'Concord grape · shea butter' },
+  { img: 's-strawberry', name: 'Strawberry Kiss', note: 'Crushed berries · rose clay' },
+  { img: 's-orange', name: 'Golden Orange', note: 'Blood orange · turmeric glow' },
+  { img: 's-lemon', name: 'Lemon Sorbet', note: 'Lemon zest · coconut milk' },
+  { img: 's-watermelon', name: 'Melon Splash', note: 'Watermelon · cucumber · mint' },
+  { img: 's-apple', name: 'Candy Apple', note: 'Green apple · vanilla caramel' },
 ]
 
 const bags = [
@@ -63,36 +63,30 @@ function Header() {
   )
 }
 
+const slides = ['duo', 'soaps', 'candles']
+
 function Hero() {
   const [video, setVideo] = useState(true)
-  const ref = useRef(null)
-  useEffect(() => {
-    const f = () => ref.current && (ref.current.style.setProperty('--sy', `${Math.min(window.scrollY, 700)}px`))
-    window.addEventListener('scroll', f, { passive: true }); return () => window.removeEventListener('scroll', f)
-  }, [])
+  const [k, setK] = useState(0)
+  useEffect(() => { const t = setInterval(() => setK((v) => (v + 1) % slides.length), 6000); return () => clearInterval(t) }, [])
   return (
-    <section className="hero" id="top" ref={ref}>
+    <section className="hero" id="top">
+      <div className="hero-slides" aria-hidden="true">
+        {slides.map((s, i) => <div key={s} className={`slide ${i === k ? 'on' : ''}`} style={{ backgroundImage: `url(/assets/${s}.jpg)` }} />)}
+      </div>
       {video && <video className="hero-video" src={HERO_VIDEO} autoPlay muted loop playsInline onError={() => setVideo(false)} />}
-      <div className="hero-glow" />
+      <div className="hero-shade" />
       <div className="sparks" aria-hidden="true">{Array.from({ length: 26 }).map((_, i) => <span key={i} style={{ left: `${(i * 41) % 100}%`, animationDelay: `${(i % 9) * 0.8}s`, animationDuration: `${8 + (i % 6) * 2}s` }} />)}</div>
       <div className="hero-copy">
         <span className="kicker fade">LUXURY CANDLES &amp; FRUIT SOAPS</span>
         <h1 className="fade d1">Glow<br /><em>Theory</em></h1>
-        <p className="fade d2">Sculpted candles that light up a room, and fruit-shaped soaps so pretty you’ll smile every time you wash. Candles • Lifestyle • More.</p>
+        <p className="fade d2">Big, sculpted luxury candles and fruit-shaped soaps so pretty you’ll smile every time you wash. Candles • Lifestyle • More.</p>
         <div className="cta fade d3">
           <a href="#candles" className="btn btn-gold">Shop Candles</a>
           <a href="#soaps" className="btn btn-ghost">Meet the Fruit Soaps</a>
         </div>
       </div>
-      <div className="hero-stage" aria-hidden="true">
-        <div className="stage-candle"><Candle shape="sphere" c1="#ffd36a" c2="#c27a08" /></div>
-        <div className="stage-candle sc2"><Candle shape="pillar" c1="#a86bff" c2="#461f8a" /></div>
-        <div className="float f1"><FruitSoap fruit="grape" /></div>
-        <div className="float f2"><FruitSoap fruit="strawberry" /></div>
-        <div className="float f3"><FruitSoap fruit="orange" /></div>
-        <div className="float f4"><FruitSoap fruit="lemon" /></div>
-        <div className="float f5"><FruitSoap fruit="watermelon" /></div>
-      </div>
+      <div className="hero-dots">{slides.map((s, i) => <button key={s} aria-label={`Slide ${i + 1}`} className={i === k ? 'on' : ''} onClick={() => setK(i)} />)}</div>
       <a href="#marquee" className="scroll-cue">SCROLL</a>
     </section>
   )
@@ -115,8 +109,7 @@ function Candles() {
       <div className="grid candles">
         {candles.map((c, i) => (
           <article key={c.name} className="card candle rv" style={{ transitionDelay: `${(i % 3) * 90}ms` }}>
-            <div className="halo" style={{ '--h': c.c1 }} />
-            <Candle {...c} />
+            <div className="pic"><img src={`/assets/${c.img}.jpg`} alt={c.name} loading="lazy" /></div>
             <h3>{c.name}</h3><p>{c.note}</p>
             <div className="row"><b>{c.price}</b><button className="btn btn-line sm">Add to bag</button></div>
           </article>
@@ -132,8 +125,8 @@ function Soaps() {
       <Head kicker="FRUIT-SHAPED SOAPS" title="Too pretty to wash with" sub="Glycerin soaps sculpted into grapes, berries, citrus and melon — each one scented, creamy and gloriously gift-able." />
       <div className="grid soap-grid">
         {soaps.map((s, i) => (
-          <article key={s.name} className="card soap rv" style={{ '--sb': s.bg, transitionDelay: `${(i % 3) * 90}ms` }}>
-            <div className="soap-pic"><FruitSoap fruit={s.fruit} /><span className="bubble b1" /><span className="bubble b2" /><span className="bubble b3" /></div>
+          <article key={s.name} className="card soap rv" style={{ transitionDelay: `${(i % 3) * 90}ms` }}>
+            <div className="pic sq"><img src={`/assets/${s.img}.jpg`} alt={`${s.name} fruit-shaped soap`} loading="lazy" /></div>
             <h3>{s.name}</h3><p>{s.note}</p>
             <div className="row"><b>$14</b><button className="btn btn-line sm">Add to bag</button></div>
           </article>
@@ -148,9 +141,9 @@ function Story() {
     <section className="sec story" id="story">
       <div className="story-grid">
         <div className="collage rv">
-          <img src="/assets/candle-glow.jpg" alt="A glowing luxury candle among soft lights" className="c1" loading="lazy" />
-          <img src="/assets/soap-stack.jpg" alt="Stack of handmade artisan soaps" className="c2" loading="lazy" />
-          <img src="/assets/candle-wood.jpg" alt="Candle burning on a wooden table" className="c3" loading="lazy" />
+          <img src="/assets/c-jar.jpg" alt="Luxury Glow Theory candle with gold lid" className="c1" loading="lazy" />
+          <img src="/assets/macro.jpg" alt="Fruit-shaped soaps with soap bubbles" className="c2" loading="lazy" />
+          <img src="/assets/candles.jpg" alt="Sculpted luxury candles glowing in the dark" className="c3" loading="lazy" />
         </div>
         <div className="story-copy rv">
           <span className="kicker">THE GLOW THEORY</span>
@@ -182,7 +175,7 @@ function Love() {
   return (
     <section className="sec love" id="love">
       <div className="love-grid">
-        <div className="love-photo rv"><img src="/assets/woman.jpg" alt="Smiling Glow Theory customer" loading="lazy" /><span>Join 12,000+ happy glow-getters</span></div>
+        <div className="love-photo rv"><img src="/assets/woman.jpg" alt="Happy woman holding grape and strawberry soaps" loading="lazy" /><span>Join 12,000+ happy glow-getters</span></div>
         <div className="love-copy">
           <Head kicker="LOVE NOTES" title="Happy women, glowing homes" />
           {reviews.map(([q, n, c], i) => (
