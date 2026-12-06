@@ -1,19 +1,11 @@
-# Zuba — React landing scaffold
+# Glow Theory — Candles • Lifestyle • More
 
-This is a website for Zuba coin.`assets` folder:
+Luxury candle & fruit-soap storefront (Vite + React).
 
-- `/assets/logo.png` (logo)
-- `/assets/backgroug.png` (hero/right image)
-
-Quick start:
-
-1. Install dependencies:
 ```
 npm install
-```
-2. Run dev server:
-```
 npm run dev
+npm run build
 ```
 
-If your assets have different filenames, rename them to the names above or update the image paths in `src/components/Header.jsx` and `src/components/Hero.jsx`.
+**Hero video:** drop an MP4 at `public/assets/hero.mp4` (e.g. a clip of fruit-shaped soaps and happy women) — the hero plays it automatically. Without it, the animated fruit-soap scene shows.
